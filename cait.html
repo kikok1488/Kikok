@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог лучших сервисов 2026</title>
+<meta name="description" content="Честная подборка сервисов и инструментов с рейтингами и отзывами.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+  body{background:#0b1120;color:#e2e8f0;line-height:1.6;min-height:100vh}
+  header{text-align:center;padding:50px 20px 30px}
+  header h1{font-size:2rem;margin-bottom:8px;background:linear-gradient(90deg,#818cf8,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  header p{color:#94a3b8;font-size:.95rem}
+  .controls{max-width:1100px;margin:0 auto;padding:0 20px 20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .search{flex:1 1 260px;max-width:400px;padding:11px 16px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:.95rem;outline:none}
+  .search:focus{border-color:#6366f1}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .filter{padding:9px 16px;border-radius:20px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;font-size:.85rem;transition:.2s}
+  .filter:hover{border-color:#6366f1}
+  .filter.active{background:#6366f1;border-color:#6366f1;color:#fff}
+  .grid{max-width:1100px;margin:0 auto;padding:10px 20px 50px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:20px;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-4px);border-color:#6366f1;box-shadow:0 8px 24px rgba(99,102,241,.15)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .card h2{font-size:1.1rem;line-height:1.3}
+  .rating{font-size:.85rem;color:#fbbf24;white-space:nowrap;font-weight:600}
+  .cat{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:#818cf8;background:rgba(99,102,241,.12);padding:3px 9px;border-radius:6px;margin-bottom:10px}
+  .card p{color:#94a3b8;font-size:.9rem;margin-bottom:16px;flex:1}
+  .tag{display:inline-block;font-size:.75rem;color:#22d3ee;background:rgba(34,211,238,.1);padding:3px 8px;border-radius:6px;margin-bottom:14px}
+  .btn{display:block;text-align:center;background:#6366f1;color:#fff;padding:11px;border-radius:9px;text-decoration:none;font-weight:600;font-size:.9rem;transition:.2s}
+  .btn:hover{background:#4f46e5}
+  .btn-reg{background:#0ea5e9}
+  .btn-reg:hover{background:#0284c7}
+  .empty{text-align:center;color:#64748b;padding:60px 20px;grid-column:1/-1}
+  .disclaimer{max-width:800px;margin:0 auto 30px;padding:14px 18px;background:#1e293b;border:1px solid #334155;border-radius:10px;font-size:.82rem;color:#94a3b8;text-align:center}
+  .notice{max-width:800px;margin:0 auto 20px;padding:14px 18px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);border-radius:10px;font-size:.85rem;color:#fbbf24;text-align:center}
+  footer{text-align:center;padding:30px 20px;color:#475569;font-size:.82rem;border-top:1px solid #1e293b}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 Каталог лучших сервисов 2026</h1>
+  <p>Честные подборки с рейтингами — выбирайте лучшее</p>
+</header>
+
+<div class="notice">
+  📌 Сейчас на кнопках — <strong>официальные страницы партнёрских программ</strong>. Зарегистрируйтесь, получите свою ссылку и замените <code>url</code> в коде.
+</div>
+
+<div class="controls">
+  <input type="text" class="search" id="search" placeholder="🔍 Поиск по названию или описанию...">
+  <div class="filters" id="filters">
+    <button class="filter active" data-cat="all">Все</button>
+    <button class="filter" data-cat="VPN">VPN</button>
+    <button class="filter" data-cat="Хостинг">Хостинг</button>
+    <button class="filter" data-cat="Обучение">Обучение</button>
+    <button class="filter" data-cat="Финансы">Финансы</button>
+  </div>
+</div>
+
+<div class="disclaimer">
+  ⚠️ Сайт содержит партнёрские ссылки. При оформлении подписки по ним мы получаем комиссию — для вас цена не меняется.
+</div>
+
+<main class="grid" id="grid"></main>
+
+<footer>© 2026 Каталог сервисов · Все ссылки партнёрские</footer>
+
+<script>
+  // ==== ДАННЫЕ КАТАЛОГА ====
+  // Пока стоят страницы регистрации в партнёрках.
+  // После одобрения замените url на свои реферальные ссылки!
+  const items = [
+    { name:"ExpressVPN", cat:"VPN", rating:4.7, tag:"Партнёрка: высокие комиссии", desc:"Премиальный VPN, 105 стран, партнёрская программа с одними из самых высоких выплат в отрасли.", url:"https://www.get-express-vpn.com/uae-en/affiliates" },
+    { name:"NordVPN", cat:"VPN", rating:4.8, tag:"Партнёрка через Admitad", desc:"6000+ серверов, строгая политика no-logs. Партнёрская программа доступна через сеть Admitad.", url:"https://www.admitad.com/store/offers/nordvpn-ww/" },
+    { name:"Surfshark", cat:"VPN", rating:4.5, tag:"Реферал: до $38/друг", desc:"Безлимит устройств. Реферальная программа: 20% с первой покупки, вывод от $25 на PayPal.", url:"https://surfshark.com/ru/surfshark-referral" },
+    { name:"Timeweb", cat:"Хостинг", rating:4.6, tag:"Партнёрка: выплата с платежа", desc:"Российский хостинг, партнёрская программа через Admitad. EPC ~297 ₽, выплата сразу с платежа клиента.", url:"https://www.admitad.ru/store/offers/timeweb/" },
+    { name:"Beget", cat:"Хостинг", rating:4.4, tag:"Партнёрка: до 40%", desc:"Хостинг для сайтов и блогов. Партнёрская программа доступна в панели управления, выплаты до 40%.", url:"https://beget.com/ru/partnership" },
+    { name:"Skillbox", cat:"Обучение", rating:4.5, tag:"Реферал: 16%", desc:"Онлайн-курсы по IT и дизайну. Реферальная программа «Приведи друга»: 16% от покупки, друг получает скидку.", url:"https://skillbox.ru/legal-docs/skillbox/file/referral_rules.pdf" },
+    { name:"Яндекс Практикум", cat:"Обучение", rating:4.7, tag:"Реферал: 5000 бонусов", desc:"Практические курсы по программированию. За оплаченный курс друга — 5000 бонусных рублей.", url:"https://praktikum.yandex.ru/" },
+    { name:"Т-Банк Инвестиции", cat:"Финансы", rating:4.6, tag:"Акция «Приведи друга»", desc:"Брокерский счёт. Акция: оба получают подарочные акции при выполнении условий другом.", url:"https://www.tbank.ru/invest/" },
+    { name:"Сбер Инвестиции", cat:"Финансы", rating:4.3, tag:"Реферал: ~500–1000 ₽", desc:"Инвестиции с приложением. Реферальная программа: бонус за открытие счёта другом и покупку от 3000 ₽.", url:"https://www.sberbank.ru/ru/person/investments" }
+  ];
+
+  const grid = document.getElementById('grid');
+  const searchInput = document.getElementById('search');
+  const filterBtns = document.querySelectorAll('.filter');
+  let activeCat = 'all';
+
+  function render() {
+    const q = searchInput.value.toLowerCase().trim();
+    const filtered = items.filter(i => {
+      const matchCat = activeCat === 'all' || i.cat === activeCat;
+      const matchQuery = !q || i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty">😕 Ничего не найдено. Попробуйте другой запрос.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(i => `
+      <div class="card">
+        <div class="card-top">
+          <h2>${i.name}</h2>
+          <span class="rating">★ ${i.rating}</span>
+        </div>
+        <span class="cat">${i.cat}</span>
+        <p>${i.desc}</p>
+        <span class="tag">${i.tag}</span>
+        <a class="btn btn-reg" href="${i.url}" target="_blank" rel="nofollow sponsored noopener">Страница партнёрки →</a>
+      </div>
+    `).join('');
+  }
+
+  searchInput.addEventListener('input', render);
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>
